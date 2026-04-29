@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: ai-rpa-wechat-bot
+
+server:
+  port: ${APP_PORT:8000}
+
+# Logging
+logging:
+  level:
+    com.bot: ${LOG_LEVEL:INFO}
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+---
+# Custom Bot Configuration
+bot:
+  wechat:
+    corp-id: ${WECHAT_CORP_ID:}
+    agent-id: ${WECHAT_AGENT_ID:}
+    secret: ${WECHAT_SECRET:}
+    token: ${WECHAT_TOKEN:}
+    encoding-aes-key: ${WECHAT_ENCODING_AES_KEY:}
+    webhook-key: ${WECHAT_WEBHOOK_KEY:}
+
+  ai:
+    api-key: ${AI_API_KEY:}
+    base-url: ${AI_BASE_URL:https://api.openai.com/v1}
+    model: ${AI_MODEL:gpt-4o}
+    max-tokens: ${AI_MAX_TOKENS:2048}
+    temperature: ${AI_TEMPERATURE:0.7}
+    system-prompt: ${AI_SYSTEM_PROMPT:你是一位专业的智能客服助手。请用中文回复，保持礼貌、专业、简洁。}
+
+  rpa:
+    enabled: ${RPA_ENABLED:true}
+    headless: ${RPA_HEADLESS:true}
+    timeout: ${RPA_TIMEOUT:30}
+    browser-type: ${RPA_BROWSER_TYPE:chromium}
